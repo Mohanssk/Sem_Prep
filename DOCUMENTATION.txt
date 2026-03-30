@@ -1,0 +1,183 @@
+SemPrep - Complete Project Documentation
+========================================
+
+1) Project Overview
+-------------------
+SemPrep is a notes-sharing platform where students and teachers can:
+- Register and login
+- Upload PDF notes
+- Search available notes
+- Download notes for semester/exam preparation
+
+Tech stack:
+- Frontend: HTML, CSS, JavaScript, Tailwind CSS (dark theme)
+- Backend: Node.js + Express.js
+- Database: PostgreSQL
+- Deployment: Vercel
+
+
+2) Project Folder Structure
+---------------------------
+semprep/
+├─ api/
+│  └─ index.js
+├─ public/
+│  ├─ css/
+│  │  └─ styles.css
+│  ├─ js/
+│  │  ├─ app.js
+│  │  ├─ auth.js
+│  │  └─ dashboard.js
+│  ├─ index.html
+│  └─ dashboard.html
+├─ sql/
+│  └─ schema.sql
+├─ src/
+│  ├─ config/
+│  │  └─ db.js
+│  ├─ controllers/
+│  │  ├─ authController.js
+│  │  └─ noteController.js
+│  ├─ middleware/
+│  │  ├─ auth.js
+│  │  └─ errorHandler.js
+│  ├─ routes/
+│  │  ├─ authRoutes.js
+│  │  └─ noteRoutes.js
+│  └─ utils/
+│     └─ validators.js
+├─ .env.example
+├─ .gitignore
+├─ vercel.json
+├─ package.json
+├─ README.md
+├─ DOCUMENTATION.txt
+└─ documentation.html
+
+
+3) Prerequisites
+----------------
+- Node.js 18+ (recommended 20+)
+- PostgreSQL 14+
+- Vercel account and Vercel CLI (for deployment)
+
+
+4) Local Setup
+--------------
+Step A: Install dependencies
+  npm install
+
+Step B: Configure environment
+1. Copy .env.example to .env
+2. Set values:
+   PORT=3000
+   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/semprep
+   JWT_SECRET=your_strong_secret
+
+Step C: Create database and schema
+1. Create DB in PostgreSQL:
+   createdb semprep
+2. Apply schema:
+   psql -d semprep -f sql/schema.sql
+
+Step D: Run project
+  npm run dev
+
+Open:
+  http://localhost:3000
+
+
+5) Authentication Flow
+----------------------
+- Register endpoint creates user as Student or Teacher role
+- Passwords are hashed using bcrypt
+- Login returns JWT token
+- JWT token is stored in localStorage on frontend
+- Protected endpoints require Authorization: Bearer <token>
+
+
+6) Notes Flow
+-------------
+- Authenticated users upload notes as PDF
+- Upload API validates MIME type (application/pdf)
+- File is stored in PostgreSQL as BYTEA
+- Notes list API returns searchable note metadata
+- Download API returns PDF as attachment
+
+
+7) API Endpoints
+----------------
+Health:
+- GET /health
+
+Auth:
+- POST /api/auth/register
+  body: { name, email, password, role }
+- POST /api/auth/login
+  body: { email, password }
+- GET /api/auth/me
+  header: Authorization Bearer token
+
+Notes:
+- GET /api/notes?q=<search>
+- POST /api/notes/upload
+  multipart/form-data with:
+  title, subject, semester, examType, pdf
+- GET /api/notes/:id/download
+
+
+8) Vercel Deployment
+--------------------
+Option 1: Vercel Dashboard
+1. Push project to GitHub
+2. Import repo in Vercel
+3. Add environment variables:
+   - DATABASE_URL
+   - JWT_SECRET
+4. Deploy
+
+Option 2: Vercel CLI
+1. Install CLI:
+   npm i -g vercel
+2. Login:
+   vercel login
+3. Deploy:
+   vercel
+4. Production deploy:
+   vercel --prod
+
+Important:
+- Use a managed PostgreSQL in production
+- Ensure DATABASE_URL uses SSL-capable instance
+- Set strong JWT_SECRET in production
+
+
+9) Security Recommendations
+---------------------------
+- Use very strong JWT secret in production
+- Add rate limiting and request throttling
+- Add file scanning for uploaded PDFs
+- Restrict max upload size further if required
+- Consider object storage for very large files
+
+
+10) Git Ignore
+--------------
+.gitignore includes:
+- node_modules/
+- .env
+- logs and OS artifacts
+
+
+11) Future Enhancements
+-----------------------
+- Add role-based admin dashboard
+- Add notes categories and tags
+- Add pagination for notes list
+- Add profile management
+- Add forgot password flow
+
+
+12) Ownership
+-------------
+Role implemented as requested: SDE-style, deployment-ready structure with clear modular architecture.

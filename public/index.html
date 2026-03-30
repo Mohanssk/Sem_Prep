@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SemPrep | Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      };
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+      <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">SemPrep</h1>
+          <p class="text-xs text-slate-400">Smart notes sharing for semester and exam preparation</p>
+        </div>
+        <nav class="flex items-center gap-3">
+          <button id="showLoginBtn" class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white">Login</button>
+          <button id="showRegisterBtn" class="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300">Register</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl px-4 py-10">
+      <section class="mx-auto w-full max-w-5xl">
+        <div id="authPanel" class="mb-8 max-h-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl transition-all duration-700 ease-out opacity-0 translate-y-4 scale-95 blur-sm pointer-events-none">
+          <form id="loginForm" class="space-y-4">
+            <h2 class="text-xl font-semibold">Login to continue</h2>
+            <input id="loginEmail" type="email" placeholder="Email" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 outline-none focus:border-indigo-400" required />
+            <input id="loginPassword" type="password" placeholder="Password" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 outline-none focus:border-indigo-400" required />
+            <button type="submit" class="w-full rounded-lg bg-indigo-500 px-4 py-2 font-semibold hover:bg-indigo-400">Login</button>
+          </form>
+
+          <form id="registerForm" class="hidden space-y-4">
+            <h2 class="text-xl font-semibold">Create your account</h2>
+            <input id="registerName" type="text" placeholder="Full name" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 outline-none focus:border-indigo-400" required />
+            <input id="registerEmail" type="email" placeholder="Email" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 outline-none focus:border-indigo-400" required />
+            <input id="registerPassword" type="password" placeholder="Password (min 6 chars)" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 outline-none focus:border-indigo-400" required />
+            <select id="registerRole" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 outline-none focus:border-indigo-400" required>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+            </select>
+            <button type="submit" class="w-full rounded-lg bg-indigo-500 px-4 py-2 font-semibold hover:bg-indigo-400">Register</button>
+          </form>
+
+          <p id="authMessage" class="mt-4 text-sm text-slate-300"></p>
+        </div>
+
+        <div id="detailsPanel" class="rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl transition-all duration-500 ease-out opacity-100 translate-y-0">
+          <h2 class="text-3xl font-bold tracking-tight">Welcome to SemPrep</h2>
+          <p class="mt-4 text-slate-300">
+            SemPrep is a dedicated academic collaboration platform where students and teachers can upload, discover,
+            and download subject-wise PDF notes in one place.
+          </p>
+
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <article class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+              <h3 class="text-lg font-semibold">Who can use SemPrep?</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Both Students and Teachers can create accounts, upload notes, and access shared resources for better preparation.
+              </p>
+            </article>
+            <article class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+              <h3 class="text-lg font-semibold">What can you upload?</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Upload only PDF notes with title, subject, semester, and exam type so others can easily find relevant material.
+              </p>
+            </article>
+            <article class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+              <h3 class="text-lg font-semibold">How does it help?</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Students preparing for internals, semester finals, or competitive exams can quickly search and download useful notes.
+              </p>
+            </article>
+            <article class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+              <h3 class="text-lg font-semibold">Secure and organized</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Role-based login, authenticated access, and structured note metadata keep the platform clean and reliable.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+  </html>

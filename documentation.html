@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SemPrep Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <main class="mx-auto w-full max-w-5xl px-4 py-10">
+      <h1 class="text-3xl font-bold">SemPrep - Project Documentation</h1>
+      <p class="mt-3 text-slate-300">
+        Deployment-ready notes sharing platform with Student/Teacher authentication, PDF upload, and download.
+      </p>
+
+      <section class="mt-8 rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <h2 class="text-xl font-semibold">Tech Stack</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-6 text-slate-300">
+          <li>Frontend: HTML, CSS, JavaScript, Tailwind CSS (Dark Theme)</li>
+          <li>Backend: Node.js + Express.js</li>
+          <li>Database: PostgreSQL</li>
+          <li>Deployment: Vercel</li>
+        </ul>
+      </section>
+
+      <section class="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <h2 class="text-xl font-semibold">Core Features</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-6 text-slate-300">
+          <li>Student and Teacher role registration/login</li>
+          <li>Secure password hashing with bcrypt</li>
+          <li>JWT based authentication</li>
+          <li>Authenticated PDF upload</li>
+          <li>Search and download notes</li>
+        </ul>
+      </section>
+
+      <section class="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <h2 class="text-xl font-semibold">Run Locally</h2>
+        <ol class="mt-3 list-decimal space-y-2 pl-6 text-slate-300">
+          <li>Install dependencies: <span class="rounded bg-slate-800 px-2 py-0.5">npm install</span></li>
+          <li>Configure env from .env.example</li>
+          <li>Create DB and run SQL schema from sql/schema.sql</li>
+          <li>Start app: <span class="rounded bg-slate-800 px-2 py-0.5">npm run dev</span></li>
+        </ol>
+      </section>
+
+      <section class="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <h2 class="text-xl font-semibold">API Endpoints</h2>
+        <div class="mt-3 space-y-2 text-slate-300">
+          <p><strong>Auth</strong></p>
+          <p>POST /api/auth/register</p>
+          <p>POST /api/auth/login</p>
+          <p>GET /api/auth/me</p>
+          <p class="pt-2"><strong>Notes</strong></p>
+          <p>GET /api/notes?q=keyword</p>
+          <p>POST /api/notes/upload</p>
+          <p>GET /api/notes/:id/download</p>
+        </div>
+      </section>
+
+      <section class="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <h2 class="text-xl font-semibold">Vercel Deployment</h2>
+        <ol class="mt-3 list-decimal space-y-2 pl-6 text-slate-300">
+          <li>Push project to GitHub</li>
+          <li>Import repo in Vercel</li>
+          <li>Add DATABASE_URL and JWT_SECRET environment variables</li>
+          <li>Deploy with Vercel</li>
+        </ol>
+      </section>
+    </main>
+  </body>
+  </html>
